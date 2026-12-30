@@ -46,10 +46,10 @@ class BinaryExpression(Expression):
         self.right = right
 
     def eval(self, ctx: Context):
-        l: int = self.left.eval(ctx)
-        r: int = self.right.eval(ctx)
-        if type(l) != type(r):
-            raise RuntimeError("both operands must be of type int")
+        l = self.left.eval(ctx)
+        r = self.right.eval(ctx)
+        if type(l) != type(r) and {type(l), type(r)} != {int, float}:
+            raise RuntimeError("operands must have matching types or both be numeric")
         match self.operator:
             case TokenType.GREATER:
                 return l > r
@@ -67,6 +67,8 @@ class BinaryExpression(Expression):
                 return l - r
             case TokenType.ASTERISK:
                 return l * r
+            case TokenType.DIV:
+                return l / r
             case TokenType.OR:
                 return l or r
             case TokenType.AND:

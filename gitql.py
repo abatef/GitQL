@@ -1,5 +1,6 @@
 import time
 import logging
+import os
 from beautifultable import BeautifulTable
 from context import Context
 from parser import Parser
@@ -53,9 +54,10 @@ class GitQL:
             elif token.type == TokenType.WHERE:
                 self.tokenizer.next_token()  # Skip WHERE keyword
                 logger.debug("Processing WHERE clause.")
+                terminators = (TokenType.SEMI_COLON, TokenType.ORDER_BY, TokenType.LIMIT)
                 while (
                     self.tokenizer.has_next()
-                    and self.tokenizer.current_token().type != TokenType.LIMIT
+                    and self.tokenizer.current_token().type not in terminators
                 ):
                     self.parser.add_token(self.tokenizer.next_token())
             else:
@@ -118,7 +120,7 @@ class GitQL:
                 break
 
 
-# Start the GitQL instance
-gQL: GitQL = GitQL()
-
-gQL.run()
+if __name__ == "__main__":
+    if not os.getenv("GH_TOKEN"):
+        raise SystemExit("Set GH_TOKEN to a GitHub token before starting GitQL.")
+    GitQL().run()

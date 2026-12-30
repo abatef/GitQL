@@ -18,6 +18,10 @@ class Parser:
             "GREATER": 4,
             "LEQ": 4,
             "GEQ": 4,
+            "PLUS": 5,
+            "MINUS": 5,
+            "ASTERISK": 6,
+            "DIV": 6,
         }
 
     def add_token(self, token: Token):
@@ -46,7 +50,7 @@ class Parser:
             right = self.parse(self.get_precedence(TokenType.NOT))
             return UnaryExpression(token.type, right)
         elif token.type == TokenType.NUMBER:
-            return LiteralExpression(token.value, ExpressionType.INT)
+            return LiteralExpression(int(token.value), ExpressionType.INT)
         elif token.type == TokenType.STRING:
             return LiteralExpression(token.value, ExpressionType.STR)
         else:

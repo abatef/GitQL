@@ -8,9 +8,6 @@ import os
 from datetime import datetime
 
 
-# Replace GH_TOKEN with your GitHub token
-auth: Auth = Auth.Token(os.getenv("GH_TOKEN"))
-
 # Configure logging
 logging.basicConfig(
     level=logging.INFO,
@@ -45,7 +42,7 @@ class Context:
         self.max_limit: int = 1
         self.current_read: int = 0
         self.current_row: int = 0
-        self.git: Github = Github(auth=auth)
+        self.git: Github = Github(auth=Auth.Token(os.environ["GH_TOKEN"]))
         self.total_populates: int = 0
 
     def _can_select(self, s: str) -> bool:
