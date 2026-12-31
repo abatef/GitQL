@@ -20,6 +20,27 @@ class TestTokenizer(unittest.TestCase):
         ]
         self.assertEqual(self.tokenizer.tokens, expected_tokens)
 
+    def test_retokenize_after_consuming_a_token(self):
+        self.tokenizer.tokenize("SELECT name FROM users;")
+        self.tokenizer.next_token()
+
+        query = "SELECT title FROM issues;"
+        self.tokenizer.tokenize(query)
+        self.assertEqual(self.tokenizer.tokens, Tokenizer(query).tokens)
+        self.assertEqual(self.tokenizer.next_token(), Token(TokenType.SELECT, 0))
+
+    def test_retokenize_constructor_query(self):
+        query = "SELECT name FROM users;"
+        tokenizer = Tokenizer(query)
+        tokenizer.tokenize()
+        self.assertEqual(tokenizer.tokens, Tokenizer(query).tokens)
+
+    def test_tokenize_after_invalid_query(self):
+        with self.assertRaises(TokenizationException):
+            self.tokenizer.tokenize("SELECT title WHERE name = 'unfinished")
+        self.tokenizer.tokenize("SELECT name;")
+        self.assertEqual(self.tokenizer.tokens, Tokenizer("SELECT name;").tokens)
+
     def test_order_by_combination(self):
         query = "SELECT column1 FROM table1 ORDER BY column2;"
         self.tokenizer.tokenize(query)

@@ -189,6 +189,8 @@ class Tokenizer:
 
     # Tokenize a given query string into a list of tokens
     def tokenize(self, query: str | None = None) -> None:
+        self.tokens = []
+        self.index = 0
         token: str = ""
         i: int = 0
         if self.query == None and query == None or (query != None and len(query) == 0):
