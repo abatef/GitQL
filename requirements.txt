@@ -1,0 +1,4 @@
+PyGithub>=2
+beautifultable
+prompt_toolkit
+Pygments
